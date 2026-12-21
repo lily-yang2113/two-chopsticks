@@ -4,6 +4,36 @@
 *{box-sizing:border-box}body{margin:auto;max-width:520px;padding:24px 16px 100px;background:#f6f4eb;color:#213f34;font:16px/1.65 system-ui}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-weight:bold;letter-spacing:2px}button,select{font:inherit;color:inherit;border:0;border-radius:24px;padding:9px 14px;background:#e6ecdf;font-size:14px;cursor:pointer}button:disabled{opacity:.35}h1{font-size:27px;margin:18px 0 0}small,p{font-size:14px}p{margin:6px 0;color:#54675e}nav{margin:16px 0}nav button{flex:1;border-radius:16px;padding:8px 0;background:transparent}nav b{display:block;font-size:19px}.on,footer button{background:#225944;color:white}article{background:white;border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #55331108}h2{font-size:21px;margin:8px 0 0}strong{font-size:14px;color:#996024}summary{cursor:pointer;font-weight:bold;padding:12px 0 0}details{border-top:1px solid #ddd;margin-top:14px;font-size:15px}ol{padding-left:22px}li{margin:8px 0}.note{background:#e5eedf;padding:12px;border-radius:14px;font-size:14px;margin-top:12px}label{display:block;padding:9px 0;border-bottom:1px solid #eee}input{accent-color:green;width:19px;height:19px;vertical-align:middle}input:checked+span{text-decoration:line-through;opacity:.5}footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);background:#f6f4ebee;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}footer button{flex:1;font-weight:bold;padding:13px}footer button:first-child{background:#f6d699;color:#503812}dialog{border:none;border-radius:22px;width:min(92%,460px);color:inherit}dialog::backdrop{background:#102c2466}a{color:inherit}
 </style>
 <style>header{letter-spacing:0}select{padding:8px;max-width:32%}.eng{font-size:15px;color:#446650;font-weight:500;margin:4px 0}figure{position:relative;margin:12px 0 0}img{display:block;width:100%;border-radius:16px}figcaption{position:absolute;bottom:8px;right:8px;background:#ffffffdc;border-radius:12px;padding:2px 9px;font-size:12px}input:not([type=checkbox]){display:block;width:100%;height:44px;margin:12px auto;border:1px solid #bbb;border-radius:10px;padding:9px;font-size:16px}</style>
+<style>
+#box.sheet{inset:auto 0 0;margin:0 auto;padding:0;width:min(100%,500px);max-width:100%;max-height:94vh;max-height:94dvh;border-radius:28px 28px 0 0;background:#fffcf5;box-shadow:0 -10px 60px #17362821;overscroll-behavior:contain}
+.sheet[open]{display:flex;flex-direction:column}
+.sheet::backdrop{background:#132d28a3;backdrop-filter:blur(5px)}
+.sheet .top{padding:21px 20px 12px;display:flex;align-items:center;gap:12px;background:linear-gradient(125deg,#ffeed3,transparent 85%)}
+.sheet .top img{width:48px;border-radius:15px}
+.sheet h2{margin:0;font-size:22px;line-height:1.35}
+.sheet small{color:#6b705e;font-size:13px}
+.sheet .close{margin-left:auto;font:24px/1 system-ui;width:40px;height:40px;padding:0;background:#efece3}
+.sheet section{overflow:auto;padding:4px 20px 10px;min-height:0}
+.sheet .tabs{display:flex;padding:4px;gap:3px;background:#eeeee5;border-radius:16px;margin:7px 0 16px}
+.sheet .tabs button{flex:1;padding:10px 0;background:none;border-radius:12px;font-weight:600;min-width:0}
+.sheet .tabs [aria-pressed=true]{background:white;box-shadow:0 2px 6px #17382c15;color:#146343}
+.sheet label{border:0;padding:0}
+.sheet textarea{display:block;font:16px/1.5 system-ui;width:100%;border-radius:16px;border:1px solid #d9ded1;resize:none;padding:13px;margin:8px 0;background:white;color:inherit}
+.sheet :is(textarea,input):focus{outline:2px solid #438b68;outline-offset:1px}
+.sheet details{border-color:#e5e4d9}
+.sheet summary{list-style:none;display:flex;align-items:center;gap:7px;padding:14px 0 6px}
+.sheet summary::-webkit-details-marker{display:none}
+.sheet summary:after{content:'›';font:24px/1 system-ui;transform:rotate(90deg)}
+.sheet details[open] summary:after{transform:rotate(-90deg)}
+.sheet #badge{margin-left:auto;font-size:12px;color:#27634a;background:#e6f1df;padding:3px 10px;border-radius:14px}
+.sheet p{font-size:13px;line-height:1.55}
+.sheet .bottom{padding:10px 20px calc(16px + env(safe-area-inset-bottom));background:#fffcf5;box-shadow:0 -5px 16px #20372906}
+.sheet #go{background:#195941;color:white;width:100%;font-size:16px;font-weight:650;padding:14px;border-radius:16px}
+.sheet #forget{background:transparent;color:#a34225}
+.sheet #msg:not(:empty){text-align:center;margin:0 0 8px}
+@media(min-width:600px){#box.sheet{margin:auto;inset:0;border-radius:28px}}
+@media(max-height:520px){.sheet .top{padding:8px 16px}.sheet .top img,.sheet .top small{display:none}.sheet h2{font-size:18px}}
+</style>
 <header><b id=brand></b><select id=season aria-label="Season"></select><select id=lang aria-label="Language" onchange="L=db.lang=+this.value;save();render()"><option value=0>中文</option><option value=2>中英对照</option><option value=1>English</option></select></header>
 <main id=page></main><footer><button id=buy onclick="popup()"></button><button id=ai onclick="setup()"></button></footer><dialog id=box></dialog>
 <script>
@@ -88,7 +118,8 @@ ${sea?'<p>'+T('周末海鲜 · 建议当天做，当餐吃。','Weekend seafood 
 <details><summary>${T('分装与冷藏','Packing and storage')}</summary>${pair('分两浅盒，按饭量调整，女儿运动日可加主食。1小时内冷藏至4°C以下，24小时内吃完。通勤用冰袋，到单位冷藏。只复热一次，中心达到74°C。','Pack two shallow boxes. Adjust portions to appetite and offer more rice on active days. Refrigerate within 1 hour at 4°C or below. Eat within 24 hours. Use ice packs and refrigerate at work. Reheat once to 74°C.')}</details>`:''}</article>`
 if(id)photo(id)
 }
-function modal(title,body){$('box').innerHTML='<div class=row><b>'+title+'</b><button onclick="$(\'box\').close()">×</button></div>'+body;$('box').showModal()}
+function chooseMeal(b){$('scope').value=b.dataset.meal;for(let el of b.parentNode.children)el.setAttribute('aria-pressed',String(el===b))}
+function modal(title,body){$('box').className='';$('box').setAttribute('aria-label',title);$('box').innerHTML='<div class=row><b>'+title+'</b><button onclick="$(\'box\').close()">×</button></div>'+body;$('box').showModal()}
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
 const show=x=>T(esc(x.z),esc(x.e))
 function popup(){
@@ -133,6 +164,7 @@ await vault('put',{key,iv,data})
 }
 function keyStatus(){
 const E=L===1
+$('badge').textContent=token?(remembered?(E?'Saved':'已保存'):(E?'Session':'本次有效')):(E?'Set up':'待配置')
 $('secret').placeholder=token?(E?'Enter a new key to replace':'如需更换，请输入新密钥'):'DeepSeek API Key'
 $('keyInfo').textContent=storageIssue?T('本机存储不可用，请检查浏览器设置','Device storage unavailable'):remembered?T('已保存在此设备 · 下次自动使用','Saved on this device'):token?T('仅本次使用','This session only'):''
 $('forget').hidden=!(remembered||storageIssue||token)
@@ -140,7 +172,7 @@ $('forget').hidden=!(remembered||storageIssue||token)
 async function updateKey(clear=false,generate=false){
 const input=$('secret'),msg=$('msg'),keep=$('remember').checked&&!clear
 const value=clear?'':input.value.trim()||token
-if(!clear&&!value){msg.textContent=T('请填写 DeepSeek API Key','Enter API key');return false}
+if(!clear&&!value){$('keys').open=true;$('secret').focus();msg.textContent=T('请填写 DeepSeek API Key','Enter API key');return false}
 try{
 if(keep&&(!remembered||value!==token))await storeKey(value)
 if(!keep&&(clear||remembered))await vault('delete')
@@ -161,15 +193,22 @@ return false
 async function setup(scope='both',focus=false){
 await keyReady
 let E=L===1
-modal(E?'Cook with DeepSeek':'DeepSeek 智能配餐',`<h2>${E?'What’s in your fridge?':'家里有啥？'}</h2>
-<textarea id=pantry maxlength=450 rows=3 style="font:inherit;width:100%;padding:10px;border:1px solid #aec7b4;border-radius:12px" placeholder="${E?'Optional · 3 eggs, half a cabbage, 2 chicken thighs':'例如 鸡蛋3个、半颗白菜、鸡腿2只。留空可自由配餐。'}"></textarea>
-<select id=scope style="max-width:100%;width:100%"><option value=main>${E?'Main only':'只生成正餐'}</option><option value=both>${E?'Both meals':'早餐和正餐'}</option><option value=morning>${E?'Breakfast only':'只生成早餐'}</option></select>
-<p>${E?'Prefer what you have. Check missing items in Shopping.':'优先消耗现有食材，数量不够的部分列入采购清单。'} ${plan.sea?T('当天保留海鲜。','Seafood day.'):T('当天不安排海鲜。','No seafood today.')}</p>
-<input id=secret type=password autocomplete=off placeholder="DeepSeek API Key">
+let box=$('box'),date=day(offset)
+box.className='sheet';box.setAttribute('aria-label',E?'Meal planner':'智能配餐')
+box.innerHTML=`<div class=top><img src="./apple-touch-icon.png?v=3" alt=""><div><h2>${E?'Plan your meals':'智能配餐'}</h2><small>${date.getMonth()+1}/${date.getDate()} · ${E?'Suzhou · For two':'苏州 · 两人份'}${plan.sea?(E?' · Seafood':' · 海鲜日'):''}</small></div><button type=button autofocus class=close aria-label="${E?'Close':'关闭'}" onclick="$('box').close()">×</button></div>
+<section>
+<input type=hidden id=scope>
+<div class=tabs role=group aria-label="${E?'Meals':'选择餐次'}">${['morning','main','both'].map((k,j)=>`<button data-meal="${k}" aria-pressed="${scope===k}" onclick="chooseMeal(this)">${(E?['Breakfast','Main','Both']:['早餐','正餐','两餐一起'])[j]}</button>`).join('')}</div>
+<div class=row><label for=pantry><b>${E?'What’s in your fridge?':'家里有啥？'}</b></label><small>${E?'Optional':'选填'}</small></div>
+<textarea id=pantry maxlength=450 rows=3 placeholder="${E?'3 eggs, half a cabbage, 2 chicken thighs':'比如鸡蛋 3 个、半颗白菜、鸡腿 2 只'}"></textarea>
+<p>${E?'Use what you have first. Missing items go on your shopping list.':'优先用家里的食材，缺的自动列入采购清单。'}</p>
+<details id=keys ${token&&!storageIssue?'':'open'}><summary>DeepSeek ${E?'settings':'设置'}<span id=badge></span></summary>
+<input id=secret type=password autocomplete=off aria-label="DeepSeek API Key" placeholder="DeepSeek API Key">
 <label><input id=remember type=checkbox ${remembered||!token?'checked':''}> ${E?'Remember on this device':'在此设备记住密钥'}</label>
-<p id=keyInfo></p><button onclick="updateKey()">${E?'Save settings':'保存设置'}</button> <button id=forget onclick="updateKey(true)">${E?'Remove key':'清除密钥'}</button>
-<p>${E?'Sends ingredients, season, age groups and recent dishes to DeepSeek. Charges may apply. Only save on a personal device.':'食材、时令、年龄段和近期菜名会发给 DeepSeek，可能产生费用。密钥仅在本机加密保存，请勿在共用设备勾选。'}</p>
-<button class=on id=go onclick="ask()">${E?'Generate':'生成新菜谱'}</button><p id=msg role=status></p>`)
+<p id=keyInfo></p><button onclick="updateKey()">${E?'Save':'保存设置'}</button> <button id=forget onclick="updateKey(true)">${E?'Remove key':'清除密钥'}</button>
+<p>${E?'DeepSeek receives ingredients, season, age groups and recent dish names. Charges may apply. Save only on a personal device.':'食材、时令、年龄段和近期菜名会发给 DeepSeek，可能产生费用。仅在私人设备保存密钥。'}</p></details></section>
+<div class=bottom><p id=msg role=status></p><button id=go onclick="ask()">✧　${E?'Generate recipes':'生成菜谱'}</button></div>`
+box.showModal()
 $('pantry').value=state.pantry||'';$('secret').value='';keyStatus();$('scope').value=scope
 if(focus)$('pantry').focus()
 }
@@ -205,7 +244,7 @@ for(let k of keys)state[k]={...result[k],sea:plan.sea}
 state.pantry=pantry;delete state.checks
 db.history=[...keys.map(k=>result[k].z),...plan.recent].slice(0,30)
 save();$('box').close();render()
-}catch(err){msg.textContent=(E?'Menu unchanged. ':'生成未成功，原菜单已保留。')+({'HTTP 401':T('密钥无效','Invalid key'),'HTTP 402':T('账户余额不足','Insufficient balance'),'HTTP 429':T('请求过多，请稍后再试','Rate limited'),repeat:T('菜名重复，请重试','Repeated dish'),rule:T('食材不符合当天要求','Menu rules not met')}[err.message]||T('请检查网络或稍后重试','Check connection or retry'))}finally{btn.disabled=false}
+}catch(err){if(err.message==='HTTP 401'){$('keys').open=true;$('secret').focus()}msg.textContent=(E?'Menu unchanged. ':'生成未成功，原菜单已保留。')+({'HTTP 401':T('密钥无效','Invalid key'),'HTTP 402':T('账户余额不足','Insufficient balance'),'HTTP 429':T('请求过多，请稍后再试','Rate limited'),repeat:T('菜名重复，请重试','Repeated dish'),rule:T('食材不符合当天要求','Menu rules not met')}[err.message]||T('请检查网络或稍后重试','Check connection or retry'))}finally{btn.disabled=false}
 }
 render()
 </script></html>
