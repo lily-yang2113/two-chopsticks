@@ -1,3 +1,4 @@
+
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>明天吃啥子</title><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3"><link rel="icon" href="./apple-touch-icon.png?v=3"><meta name="apple-mobile-web-app-title" content="明天吃啥子">
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:520px;padding:24px 16px 100px;background:#f6f4eb;color:#213f34;font:16px/1.65 system-ui}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-weight:bold;letter-spacing:2px}button,select{font:inherit;color:inherit;border:0;border-radius:24px;padding:9px 14px;background:#e6ecdf;font-size:14px;cursor:pointer}button:disabled{opacity:.35}h1{font-size:27px;margin:18px 0 0}small,p{font-size:14px}p{margin:6px 0;color:#54675e}nav{margin:16px 0}nav button{flex:1;border-radius:16px;padding:8px 0;background:transparent}nav b{display:block;font-size:19px}.on,footer button{background:#225944;color:white}article{background:white;border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #55331108}h2{font-size:21px;margin:8px 0 0}strong{font-size:14px;color:#996024}summary{cursor:pointer;font-weight:bold;padding:12px 0 0}details{border-top:1px solid #ddd;margin-top:14px;font-size:15px}ol{padding-left:22px}li{margin:8px 0}.note{background:#e5eedf;padding:12px;border-radius:14px;font-size:14px;margin-top:12px}label{display:block;padding:9px 0;border-bottom:1px solid #eee}input{accent-color:green;width:19px;height:19px;vertical-align:middle}input:checked+span{text-decoration:line-through;opacity:.5}footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);background:#f6f4ebee;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}footer button{flex:1;font-weight:bold;padding:13px}footer button:first-child{background:#f6d699;color:#503812}dialog{border:none;border-radius:22px;width:min(92%,460px);color:inherit}dialog::backdrop{background:#102c2466}a{color:inherit}
@@ -10,31 +11,31 @@ const $=id=>document.getElementById(id), week='日一二三四五六', seasons='
 let offset=0,db={},memory=false
 try{db=JSON.parse(localStorage.chopsticks||'{}')}catch{memory=true}
 function save(){try{localStorage.chopsticks=JSON.stringify(db)}catch{memory=true}}
-const market=['草莓 橘子 苹果','草莓 橙子 苹果','草莓 橙子 猕猴桃','草莓 橙子 苹果','枇杷 草莓 樱桃','吴中杨梅 枇杷 西瓜','凤凰水蜜桃 翠冠梨 西瓜','翠冠梨 葡萄 桃子','葡萄 梨 鲜枣','橘子 梨 苹果','橘子 猕猴桃 苹果','橘子 草莓 苹果']
-const seasonalPools=[[4,0,1,5,3,6,2],[2,5,1,0,6,4,3],[0,4,5,3,1,2,6],[3,0,4,1,6,5,2]]
 
-const breakfast=[
-['燕麦牛奶碗',6,'即食燕麦 90克|牛奶 500毫升|无盐核桃仁 20克','温热牛奶，倒入即食燕麦焖 3 分钟，撒碎核桃仁。'],
-['全麦煎蛋吐司',9,'全麦吐司 4片|鸡蛋 2个|牛奶 500毫升','少油煎蛋至蛋白蛋黄完全凝固，夹入烤热的吐司，搭配牛奶。'],
-['酸奶香蕉麦片杯',5,'原味酸奶 400克|即食燕麦 80克|香蕉 1根','香蕉去皮切片，和燕麦、酸奶分层装杯。'],
-['葱香鸡蛋饼',10,'面粉 100克|鸡蛋 2个|小葱 1根|牛奶 500毫升','面粉、鸡蛋、葱花加约 130 毫升水搅匀，少油摊成薄饼，两面煎熟，配牛奶。'],
-['芝麻花生吐司',5,'全麦吐司 4片|纯花生酱 30克|黑芝麻粉 10克|牛奶 500毫升','吐司烤热，薄涂花生酱，撒芝麻粉，搭配牛奶。'],
-['鸡蛋燕麦粥',9,'快熟燕麦 90克|鸡蛋 2个|原味酸奶 400克','燕麦加 500 毫升水煮软，淋入蛋液搅拌煮至全熟，酸奶另配。'],
-['奶酪炒蛋卷',10,'熟全麦卷饼 2张|鸡蛋 2个|奶酪 40克|牛奶 400毫升','蛋液炒至全熟，铺在热饼上，加奶酪卷起，配牛奶。']]
+
+
+
+
+
+
+
+
+
+
 let key,state,items
 function day(i){let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+1+i);return d}
-async function change(k){await keyReady;if(!state.offline&&(token||state.morning||state.main)){await setup(k==='a'?'morning':'main');if(token)ask();return}delete state.checks;state[k]=(state[k]||0)+1;save();render()}
+async function change(scope){await setup(scope);if(token)await ask()}
 $('season').value=db.s??-1
 $('season').onchange=e=>{db.s=+e.target.value;save();render()}
-const enNames=['Milky oats','Fried egg on wholemeal toast','Banana yogurt cup','Scallion egg pancakes','Sesame peanut toast','Egg and oat porridge','Cheesy egg wraps']
-const steps=['Soak oats in warm milk for 3 minutes. Top with crushed walnuts.','Cook eggs until firm and sandwich between slices of toast. Serve with milk.','Slice the banana and layer with yogurt and oats.','Mix flour, eggs, scallions and 130 ml water. Pan-fry thin pancakes until cooked. Serve with milk.','Spread peanut butter on toast and sprinkle with sesame. Serve with milk.','Simmer oats in 500 ml water. Stir in beaten eggs and cook thoroughly. Serve yogurt on the side.','Scramble eggs until set. Roll into warm wraps with cheese. Serve with milk.']
-const dict=Object.fromEntries('草莓 橙子 枇杷 桃子 西瓜 李子 梨 苹果 鲜枣 橘子 猕猴桃 芦笋 春笋 胡萝卜 豌豆 冬瓜 丝瓜 西葫芦 茄子 莲藕 南瓜 花菜 白萝卜 大白菜 西兰花 去骨鸡腿肉 瘦猪肉 牛肉 北豆腐 鸡胸肉 猪里脊 牛肉末 鲜香菇 番茄 洋葱 即食燕麦 牛奶 无盐核桃仁 全麦吐司 鸡蛋 原味酸奶 香蕉 面粉 小葱 纯花生酱 黑芝麻粉 快熟燕麦 熟全麦卷饼 奶酪 粗粮米'.split(' ').map((x,i)=>[x,'strawberries|oranges|loquats|peaches|watermelon|plums|pears|apples|fresh jujubes|mandarins|kiwi|asparagus|cooked bamboo shoots|carrots|peas|winter melon|sponge gourd|zucchini|eggplant|lotus root|pumpkin|cauliflower|daikon|napa cabbage|broccoli|chicken thighs|lean pork|beef|firm tofu|chicken breast|pork tenderloin|ground beef|shiitake mushrooms|tomatoes|onions|instant oats|milk|unsalted walnuts|wholemeal bread|eggs|plain yogurt|banana|flour|scallion|peanut butter|ground black sesame|quick oats|wholemeal wraps|cheese|mixed grains for rice'.split('|')[i]]))
+
+
+
 let L=db.lang||0,token='',plan
 const T=(z,e)=>L===1?e:L===2?z+' / '+e:z
 const pair=(z,e)=>L===2?z+'<div class="eng" lang=en>'+e+'</div>':T(z,e)
-function food(x,lang=L){let [k,w]=x.split(' ');return lang===0?x:(dict[k]+' · '+w.replace('可食部约','').replace('毫升',' ml').replace('克',' g').replace('片',' slices').replace(/[个根张]/,''))}
-const dishes=[["香菇滑鸡", "Chicken with shiitake mushrooms", "dishes/meat_dish/香菇滑鸡/香菇滑鸡.jpg", "25", "鸡腿肉 240克|鲜香菇 200克|姜 8克", "鸡肉切块，加姜丝和少量生抽拌匀，铺上香菇，水开后蒸约20分钟至熟透。", "Toss diced chicken with ginger and a little soy sauce. Top with mushrooms and steam for about 20 minutes until fully cooked."], ["黑椒牛柳", "Black pepper beef", "dishes/meat_dish/黑椒牛柳/黑椒牛柳.jpg", "20", "牛肉 220克|洋葱 150克|青椒 150克|黑胡椒 2克", "牛肉切条，少油快炒，加入洋葱和青椒炒熟，撒黑胡椒。", "Stir-fry beef strips, then add sliced onion and pepper. Cook through and season with black pepper."], ["冬瓜酿肉", "Stuffed winter melon", "dishes/meat_dish/冬瓜酿肉/冬瓜酿肉成品.jpg", "30", "冬瓜 400克|猪肉末 220克|小葱 1根", "冬瓜切厚块挖浅窝，填入葱花拌肉末，水开后蒸约20分钟至肉馅全熟。", "Hollow out thick slices of winter melon. Fill with minced pork and scallion. Steam for about 20 minutes until cooked through."], ["西红柿土豆炖牛肉", "Beef stew with tomatoes and potatoes", "dishes/meat_dish/西红柿土豆炖牛肉/abaaba_1.png", "75", "牛肉 240克|番茄 300克|土豆 180克", "牛肉切块煸香，加番茄炒出汁，加水没过，小火炖约50分钟，加土豆再炖20分钟至软烂。", "Brown beef cubes, soften tomatoes and cover with water. Simmer for 50 minutes, then add potatoes and cook for 20 more minutes until tender."], ["香干芹菜炒肉", "Pork with celery and pressed tofu", "dishes/meat_dish/香干芹菜炒肉/香干芹菜炒肉.jpg", "20", "瘦猪肉 160克|香干 120克|芹菜 250克", "瘦肉切丝炒散，加入香干条和芹菜段炒熟，少量生抽调味。", "Stir-fry pork strips with sliced pressed tofu and celery until fully cooked. Add a dash of soy sauce."], ["青椒土豆炒肉", "Pork with green peppers and potatoes", "dishes/meat_dish/青椒土豆炒肉/青椒土豆炒肉.jpg", "25", "瘦猪肉 220克|青椒 180克|土豆 180克", "瘦肉和土豆切薄片，先炒肉，加土豆和少量水焖软，再加入青椒炒熟。", "Thinly slice the pork and potatoes. Brown pork, add potatoes and a splash of water. Cover until tender, then add peppers and cook through."], ["宫保鸡丁", "Kung pao chicken", "dishes/meat_dish/宫保鸡丁/宫保鸡丁.jpg", "25", "鸡胸肉 240克|熟花生 30克|小葱 2根|干辣椒 1个", "鸡肉切丁，少油加葱和少量辣椒炒熟。加少许醋、生抽和糖收汁，撒花生。", "Stir-fry diced chicken with scallions and mild chili until cooked through. Reduce with vinegar, soy sauce and a little sugar. Add peanuts."], ["蜂蜜照烧三文鱼", "Honey teriyaki salmon", "52773", "20", "三文鱼 300克|蜂蜜 10克|姜 8克", "去刺鱼排两面煎熟，加入蜂蜜、姜末、少量生抽和水，翻面收汁。", "Pan-sear boneless salmon on both sides. Add honey, ginger, soy sauce and water. Turn and glaze until fully cooked."], ["茴香番茄烤三文鱼", "Baked salmon with fennel and tomatoes", "52959", "35", "三文鱼 300克|球茎茴香 180克|番茄 200克", "茴香切薄片，和番茄在200°C烤箱先烤12分钟，铺上去刺鱼排再烤约15分钟至熟透。", "Roast sliced fennel and tomatoes at 200°C for 12 minutes. Add boneless salmon and bake about 15 minutes more until cooked through."], ["油焖大虾", "Braised prawns", "dishes/aquatic/油焖大虾/油焖大虾.jpg", "20", "大虾 350克|姜 10克|小葱 2根", "虾去虾线，葱姜少油炒香，下虾翻炒，加少许水、生抽焖至虾肉完全不透明。", "Devein prawns. Sauté ginger and scallions, add prawns, a splash of water and soy sauce. Cover and cook until opaque throughout."]]
-Object.assign(dict,{樱桃:'cherries',吴中杨梅:'Wuzhong bayberries',凤凰水蜜桃:'Fenghuang peaches',翠冠梨:'Cuiguan pears',葡萄:'grapes',鸡腿肉:'chicken thighs',姜:'ginger',青椒:'green pepper',黑胡椒:'black pepper',猪肉末:'ground pork',土豆:'potatoes',香干:'pressed tofu',芹菜:'celery',熟花生:'roasted peanuts',干辣椒:'dried chili',三文鱼:'salmon',蜂蜜:'honey',球茎茴香:'fennel bulb',大虾:'prawns'})
+
+const photoLinks={"香菇滑鸡": "dishes/meat_dish/香菇滑鸡/香菇滑鸡.jpg", "黑椒牛柳": "dishes/meat_dish/黑椒牛柳/黑椒牛柳.jpg", "冬瓜酿肉": "dishes/meat_dish/冬瓜酿肉/冬瓜酿肉成品.jpg", "西红柿土豆炖牛肉": "dishes/meat_dish/西红柿土豆炖牛肉/abaaba_1.png", "香干芹菜炒肉": "dishes/meat_dish/香干芹菜炒肉/香干芹菜炒肉.jpg", "青椒土豆炒肉": "dishes/meat_dish/青椒土豆炒肉/青椒土豆炒肉.jpg", "宫保鸡丁": "dishes/meat_dish/宫保鸡丁/宫保鸡丁.jpg", "蜂蜜照烧三文鱼": "52773", "茴香番茄烤三文鱼": "52959", "油焖大虾": "dishes/aquatic/油焖大虾/油焖大虾.jpg"}
+
 async function photo(id){
 const el=$('dishphoto'),credit=$('credit'),cn=id.includes('/'),path=encodeURI(id),root='Anduin2017/HowToCook',backup=cn?'https://cdn.jsdelivr.net/gh/'+root+'@master/'+path:'https://www.themealdb.com/images/media/meals/'+(id==='52773'?'xxyupu1468262513':'1548772327')+'.jpg'
 credit.href=cn?'https://github.com/'+root+'/blob/master/'+path:'https://www.themealdb.com/meal/'+id
@@ -48,17 +49,17 @@ el.src=url}catch{el.onerror()}
 }
 function render(){
 let d=day(offset),m=d.getMonth(),n=Date.UTC(d.getFullYear(),m,d.getDate())/86400000,s=db.s>=0?db.s:Math.floor(((m+10)%12)/3)
-let fruits=market[db.s>=0&&s!==Math.floor(((m+10)%12)/3)?[4,6,9,11][s]:m]
+
 key=n+'-'+s;state=db[key]??={}
-let a=n+(state.a||0),b=n+(state.b||0),[name,t,list,how]=breakfast[a%7],f=fruits.split(' ')[a%3],sea=d.getDay()===6||(d.getDay()===0&&db.twice!==false),pool=d.getDay()===6?[7,8]:sea?[9,8,7]:seasonalPools[s],pick=((d.getDay()===0&&sea?0:Math.floor(n/7)+(n%7))+(state.pick||0))%pool.length
-let [title,pm,id,mins,ingredients,zh,en]=dishes[pool[pick]]
-let first=list+'|'+f+' 可食部约200克',second=ingredients+'|粗粮米 150克'
+let sea=d.getDay()===6||(d.getDay()===0&&db.twice!==false),title,pm,zh,en,mins,id
+
+
 let morning=state.morning,main=state.main
 if(main && main.sea!==sea)main=null
-let local=l=>l.split('|').map(x=>({z:x,e:food(x,1),have:false}))
-items=[morning?morning.items:local(first),main?[...main.items,{z:'粗粮米 150克',e:'Mixed grains 150 g',have:/粗粮米|杂粮米/.test(state.pantry||'')}]:local(second)]
-if(main){title=esc(main.z);pm=esc(main.e);zh=esc(main.steps);en=esc(main.method);mins=main.min;id=dishes.find(r=>r[0]===main.z)?.[2]}
-if(morning)t=morning.min
+
+items=[morning?morning.items:[],main?[...main.items,{z:'粗粮米 150克',e:'Mixed grains 150 g',have:/粗粮米|杂粮米/.test(state.pantry||'')}]:[]]
+if(main){title=esc(main.z);pm=esc(main.e);zh=esc(main.steps);en=esc(main.method);mins=main.min;id=Object.hasOwn(photoLinks,main.z)?photoLinks[main.z]:null}
+
 
 const days='Sun Mon Tue Wed Thu Fri Sat'.split(' ')
 document.documentElement.lang=L===1?'en':'zh-CN'
@@ -68,21 +69,23 @@ $('season').innerHTML=(L===1?['Auto','Spring','Summer','Autumn','Winter']:['自�
 $('season').value=db.s??-1
 $('buy').textContent=T('采购清单','Shopping')
 $('ai').textContent=L===1?'DeepSeek':'DeepSeek 配餐'
-let am=enNames[a%7]+' with '+dict[f]
-plan={n,s,a,b,pool,pick,sea,fruits,recent:[...new Set([morning?.z||name,main?.z||title,...(db.history||[])])]}
-let foods=l=>l.split('|').map(food).join(' · ')
+
+plan={s,sea,recent:[...new Set([morning?.z,main?.z,...(db.history||[])].filter(Boolean))]}
+$('buy').disabled=!morning&&!main
+
 $('page').innerHTML=`<h1>${pair(offset?'周'+week[d.getDay()]+'菜单':'明日菜单',offset?days[d.getDay()]+' menu':"Tomorrow’s menu")}</h1>
 <div class=row><small>${L===1?"Suzhou":"苏州"} · ${m+1}/${d.getDate()} · ${T(seasons[s]+'季 · 两人份',['Spring','Summer','Autumn','Winter'][s]+' · Serves two')}</small></div>
 <nav>${Array.from({length:7},(_,j)=>`<button class="${j===offset?'on':''}" onclick="offset=${j};render()">${L===1?days[day(j).getDay()]:j?'周'+week[day(j).getDay()]:'明天'}<b>${day(j).getDate()}</b></button>`).join('')}</nav><div class=row><small>${L===1?'Sat · Salmon':'周六 · 三文鱼'}</small><button onclick="db.twice=db.twice===false;save();render()">${L===1?'Seafood per weekend':'周末海鲜'} · ${db.twice===false?1:2}${L===1?' meals':' 顿'} ⇄</button></div>
 <button style="width:100%;margin-top:12px;font-weight:600" onclick="setup('main',true)">${L===1?'What’s in your fridge? · Use ingredients':'家里有啥？用现有食材做菜'} →</button>
-<article style="background:#fff0d5"><div class=row><strong>☀ ${morning?'AI · ':''}${T('早餐','Breakfast')} · ${t} min</strong><button style="background:white" onclick="change('a')">${L===1?'Swap':'换早餐'} ↻</button></div><h2>${morning?show(morning):pair(name+' ＋ '+f,am)}</h2>
-<details><summary>${T('早餐做法','Method')}</summary><p>${items[0].map(show).join(' · ')}</p>${morning?pair(esc(morning.steps),esc(morning.method)):pair(how+'水果洗净切好，分两份。',steps[a%7]+' Wash and slice the fruit for two.')}</details></article>
-<article><div class=row><strong>🍲 ${main?'AI · ':''}${T('正餐','Main meal')} · ${mins} min</strong><button onclick="change('pick')">${L===1?'Swap':'换正餐'} ↻</button></div>
+${!morning&&!main?`<article><h2>${T('这天还没配餐','No meals planned yet')}</h2><p>${T('10 分钟早餐 · 粗粮米饭配菜','10-minute breakfast · Main with multigrain rice')}</p><button class=on onclick="change('both')">${T('生成两餐','Generate both meals')}</button></article>`:''}
+<article style="background:#fff0d5"><div class=row><strong>☀ ${T('早餐','Breakfast')}${morning?' · '+morning.min+' min':''}</strong><button style="background:white" onclick="change('morning')">${morning?T('换早餐','Swap'):T('生成早餐','Generate')}</button></div>${morning?`<h2>${show(morning)}</h2>
+<details><summary>${T('早餐做法','Method')}</summary><p>${items[0].map(show).join(' · ')}</p>${pair(esc(morning.steps),esc(morning.method))}</details>`:''}</article>
+<article><div class=row><strong>🍲 ${T('正餐','Main meal')}${main?' · '+mins+' min':''}</strong><button onclick="change('main')">${main?T('换正餐','Swap'):T('生成正餐','Generate')}</button></div>${main?`
 <h2>${pair(title,pm)}</h2><p>${T('主食 · 粗粮米饭','Multigrain rice')}</p>
 <figure ${id?'':'hidden'}><img id=dishphoto alt="${L===1?pm:title}" style="max-height:290px;object-fit:cover"><figcaption><a id=credit target=_blank rel=noreferrer></a></figcaption></figure>
 <details><summary>${T('配菜做法','Main dish recipe')}</summary><p>${items[1].slice(0,-1).map(show).join(' · ')}</p>${pair(zh,en)}</details>
 ${sea?'<p>'+T('周末海鲜 · 建议当天做，当餐吃。','Weekend seafood · Cook and serve fresh.')+'</p>':''}
-<details><summary>${T('分装与冷藏','Packing and storage')}</summary>${pair('分两浅盒，按饭量调整，女儿运动日可加主食。1小时内冷藏至4°C以下，24小时内吃完。通勤用冰袋，到单位冷藏。只复热一次，中心达到74°C。','Pack two shallow boxes. Adjust portions to appetite and offer more rice on active days. Refrigerate within 1 hour at 4°C or below. Eat within 24 hours. Use ice packs and refrigerate at work. Reheat once to 74°C.')}</details></article>`
+<details><summary>${T('分装与冷藏','Packing and storage')}</summary>${pair('分两浅盒，按饭量调整，女儿运动日可加主食。1小时内冷藏至4°C以下，24小时内吃完。通勤用冰袋，到单位冷藏。只复热一次，中心达到74°C。','Pack two shallow boxes. Adjust portions to appetite and offer more rice on active days. Refrigerate within 1 hour at 4°C or below. Eat within 24 hours. Use ice packs and refrigerate at work. Reheat once to 74°C.')}</details>`:''}</article>`
 if(id)photo(id)
 }
 function modal(title,body){$('box').innerHTML='<div class=row><b>'+title+'</b><button onclick="$(\'box\').close()">×</button></div>'+body;$('box').showModal()}
@@ -166,11 +169,11 @@ modal(E?'Cook with DeepSeek':'DeepSeek 智能配餐',`<h2>${E?'What’s in your 
 <label><input id=remember type=checkbox ${remembered||!token?'checked':''}> ${E?'Remember on this device':'在此设备记住密钥'}</label>
 <p id=keyInfo></p><button onclick="updateKey()">${E?'Save settings':'保存设置'}</button> <button id=forget onclick="updateKey(true)">${E?'Remove key':'清除密钥'}</button>
 <p>${E?'Sends ingredients, season, age groups and recent dishes to DeepSeek. Charges may apply. Only save on a personal device.':'食材、时令、年龄段和近期菜名会发给 DeepSeek，可能产生费用。密钥仅在本机加密保存，请勿在共用设备勾选。'}</p>
-<button class=on id=go onclick="ask()">${E?'Generate':'生成新菜谱'}</button> <button onclick="offline()">${E?'Local recipes':'切回本地菜谱'}</button><p id=msg role=status></p>`)
+<button class=on id=go onclick="ask()">${E?'Generate':'生成新菜谱'}</button><p id=msg role=status></p>`)
 $('pantry').value=state.pantry||'';$('secret').value='';keyStatus();$('scope').value=scope
 if(focus)$('pantry').focus()
 }
-function offline(){state.offline=true;delete state.morning;delete state.main;delete state.checks;save();$('box').close();render()}
+
 function validate(r,k){
 const good=v=>typeof v==='string'&&v.trim()&&v.length<1600
 if(!r||!['z','e','steps','method'].every(x=>good(r[x]))||!Number.isInteger(r.min)||r.min<1||r.min>(k==='morning'?10:240)||!Array.isArray(r.items)||!r.items.length||!r.items.every(i=>i&&good(i.z)&&good(i.e)&&typeof i.have==='boolean'))throw Error('format')
@@ -199,7 +202,7 @@ catch(err){if(attempt)throw err;prompt+='上次格式、菜名去重或食材规
 }
 if(btn!==$('go')||!$('box').open)return
 for(let k of keys)state[k]={...result[k],sea:plan.sea}
-state.offline=false;state.pantry=pantry;delete state.checks
+state.pantry=pantry;delete state.checks
 db.history=[...keys.map(k=>result[k].z),...plan.recent].slice(0,30)
 save();$('box').close();render()
 }catch(err){msg.textContent=(E?'Menu unchanged. ':'生成未成功，原菜单已保留。')+({'HTTP 401':T('密钥无效','Invalid key'),'HTTP 402':T('账户余额不足','Insufficient balance'),'HTTP 429':T('请求过多，请稍后再试','Rate limited'),repeat:T('菜名重复，请重试','Repeated dish'),rule:T('食材不符合当天要求','Menu rules not met')}[err.message]||T('请检查网络或稍后重试','Check connection or retry'))}finally{btn.disabled=false}
